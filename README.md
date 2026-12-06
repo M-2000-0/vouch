@@ -27,7 +27,7 @@ print(store.expand("ana", "viewer", "document:report"))
 - Rewrites per relation: `this`, `union`, `intersection`, and `tuple_to_userset` for parent traversal. They are data, composed from four node types, so adding a relation to a schema never means adding a branch to the evaluator.
 - `check` walks the graph with cycle detection and a depth limit; `expand` returns the proof path so a denial can explain itself. The trace is emitted as evaluation happens and the verdict is written back into its own line when the branch finishes, so the output reads as the nesting that actually occurred:
 
-```
+  ```
 deny: bob lacks viewer on document:report
 [deny] document:report#viewer
 [deny]   group:eng#member
@@ -35,7 +35,7 @@ deny: bob lacks viewer on document:report
 [deny]     document:report#editor  no tuples
 [deny]     document:report#owner
 [deny]       document:report#owner  no tuples
-```
+  ```
 
 - Results are memoized per check and a relation already on the current path is denied rather than re-entered: one pass is O(edges) instead of exponential, and a malformed data set terminates.
 - In-memory store with an index on `(type, id, relation)` so a check never scans the whole tuple set.
